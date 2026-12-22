@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:dark;--r:#e3001f;--d:#a80017;--k:#0b0b0c;--w:#fff;--g:#c9c9cd}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--r);color:var(--w);font:500 16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--r);color:var(--w);font:500 16px/1.5 Barlow,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 a{color:inherit}
 button,select,input{font:800 17px 'Barlow Condensed',Arial Narrow,sans-serif;min-height:44px}
@@ -19,6 +19,7 @@ button,select,input{font:800 17px 'Barlow Condensed',Arial Narrow,sans-serif;min
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>window.onerror=function(m,u,l){var p=document.createElement('p');p.style.cssText='position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px;background:#fff;color:#000;z-index:9;font:16px Arial';p.textContent='No se pudo cargar bien. Mándale esto a Patricio: '+m+' ('+l+')';(document.body||document.documentElement).appendChild(p)}</script>
 </head>
 <body>
 
@@ -95,7 +96,6 @@ select,input{width:100%;font-size:18px;background:#222226;color:#fff;border:3px 
 </div></div></section>
 
 <style>
-.c{content-visibility:auto;contain-intrinsic-size:auto 640px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,335px),1fr));gap:30px 24px;padding-bottom:50px}
 .c{background:#fff;padding:5px;clip-path:polygon(0 12px,97% 0,100% 98%,3% 100%);display:grid}
 .c:nth-child(2n){clip-path:polygon(2% 0,100% 10px,98% 100%,0 98%)}
@@ -127,7 +127,7 @@ dt{font:800 17px/1.5 'Barlow Condensed',sans-serif;color:var(--g)}.on dt{color:#
 .on .go a{background:#000;color:#fff}
 .go button{background:var(--r);color:#fff}
 .go .mo{background:#3a3a40}.on .go .mo{background:#555}.go .y{background:var(--r);color:#fff}
-#dlg{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:5px solid #fff;background:var(--k);color:#fff;overflow-y:auto;overscroll-behavior:contain;box-shadow:12px 12px 0 var(--r)}
+#dlg{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:5px solid #fff;background:var(--k);color:#fff;overflow-y:auto;overscroll-behavior:contain;box-shadow:12px 12px 0 var(--r)}
 #dlg::backdrop{background:#000c}
 #dlg[open]{animation:dg .22s ease-out}@keyframes dg{from{transform:translateX(-40px) skewX(-6deg);opacity:0}}
 .dp{position:relative;height:150px}.dp svg{width:100%;height:100%;display:block}
@@ -326,7 +326,7 @@ const GEN=['Anime','Metal','Rock','Punk y hardcore','Ska','Indie','Pop y K-pop',
 const wd=['dom','lun','mar','mié','jue','vie','sáb'];
 const dd=s=>{const[m,d]=s.split('-').map(Number);return new Date(2027,m-1,d)};
 const fd=s=>{const d=dd(s);return `${wd[d.getDay()]} ${d.getDate()} ${d.getMonth()==1?'feb':'mar'}`};
-const fds=x=>x.ds.length>1?`${dd(x.ds[0]).getDate()}${x.ds.length>2||dd(x.ds[0]).getMonth()!=dd(x.ds.at(-1)).getMonth()?' feb':''} al ${dd(x.ds.at(-1)).getDate()} mar`:fd(x.ds[0]);
+const fds=x=>x.ds.length>1?`${dd(x.ds[0]).getDate()}${x.ds.length>2||dd(x.ds[0]).getMonth()!=dd(x.ds.slice(-1)[0]).getMonth()?' feb':''} al ${dd(x.ds.slice(-1)[0]).getDate()} mar`:fd(x.ds[0]);
 const mx=y=>Math.round(y/RATE/10)*10,m=n=>'$'+n.toLocaleString('es-MX');
 const cost=x=>!x.y1?'Sin publicar':x.y1==x.y2?m(mx(x.y1)):m(mx(x.y1))+' a '+m(mx(x.y2));
 const k=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+' millones':n>=1e3?Math.round(n/1e3)+' mil':n;
@@ -360,7 +360,7 @@ opt('ori','Todas',[['Japón','De Japón'],['Internacional','Internacional']]);
 opt('day','Todas',[...new Set(D.flatMap(x=>x.ds))].sort().map(d=>[d,fd(d)]));
 $('gen').innerHTML=GEN.map(g=>`<button aria-pressed="false" data-g="${g}">${g} ${D.filter(x=>isG(x,g)).length}</button>`).join('');
 
-const tally=()=>{const a=D.filter(x=>fav.has(x.id)),days={};a.forEach(x=>(days[x.ds[0]]??=[]).push(x.b));
+const tally=()=>{const a=D.filter(x=>fav.has(x.id)),days={};a.forEach(x=>(days[x.ds[0]]=days[x.ds[0]]||[]).push(x.b));
 $('n1').textContent=a.length;$('n2').textContent=Object.keys(days).length;
 const miss=a.filter(x=>!x.y1).length;$('n3').textContent=m(a.reduce((s,x)=>s+(x.y1?mx(x.y1):0),0));
 const c=Object.entries(days).filter(([,l])=>l.length>1).map(([d,l])=>fd(d));
